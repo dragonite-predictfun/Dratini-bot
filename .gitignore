@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+bot.pid
+
+# Runtime data — persisted via Railway Volume, not in git
+data/learned.jsonl
+data/feedback.jsonl
+data/unanswered.jsonl
+data/config.json

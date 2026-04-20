@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+bot.pid
+data/feedback.jsonl
+data/learned.jsonl
+data/unanswered.jsonl
+data/config.json
+*.log

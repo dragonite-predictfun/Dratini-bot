@@ -62,8 +62,15 @@ export async function handleTeachCommand(message: Message): Promise<void> {
     deleted: false,
   };
 
-  appendLearnedEntry(entry);
-  await message.react("\u2705");
+  try {
+    appendLearnedEntry(entry);
+    await message.reply(
+      `✅ Got it! Stored as \`${entry.id}\`\n> **Q:** ${question}\n> **A:** ${answer}`
+    );
+  } catch (err) {
+    console.error("Failed to save taught entry:", err);
+    await message.reply("❌ Failed to save the entry. Please try again.");
+  }
 }
 
 export async function handleForgetCommand(message: Message): Promise<void> {
