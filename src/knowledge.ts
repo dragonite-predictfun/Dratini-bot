@@ -111,9 +111,9 @@ export function assembleKnowledgeContext(): string {
 
   if (learned.length > 0) {
     context += "\n\n## Additional Learned Information\n\n";
-    context += "The following Q&A pairs were taught or corrected by community members:\n\n";
+    context += "The following facts were taught by the server owner. Use them to answer related questions naturally and conversationally — do NOT repeat the answer word-for-word. Rephrase in your own voice while preserving the core information exactly.\n\n";
     for (const entry of learned) {
-      context += `**Q:** ${entry.question}\n**A:** ${entry.answer}\n\n`;
+      context += `Topic: ${entry.question}\nFact: ${entry.answer}\n\n`;
     }
   }
 
