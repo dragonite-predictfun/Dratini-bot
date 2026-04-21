@@ -18,12 +18,17 @@ const PASSIVE_COOLDOWN_MS = 30_000;
 
 // --- Owner gate ---
 
-function isServerOwner(message: Message): boolean {
-  return message.guild?.ownerId === message.author.id;
+function isAdmin(message: Message): boolean {
+  if (!message.guild) return false;
+  // Server owner always has access
+  if (message.guild.ownerId === message.author.id) return true;
+  // Any member with Administrator permission
+  const member = message.guild.members.cache.get(message.author.id);
+  return member?.permissions.has("Administrator") ?? false;
 }
 
 async function rejectUnauthorized(message: Message): Promise<void> {
-  await message.reply("🔒 That command is restricted to the server owner.");
+  await message.reply("🔒 That command is restricted to server admins.");
 }
 
 // --- Noise filter ---
@@ -88,32 +93,32 @@ export async function handleMessage(
 
   // --- Owner-only commands ---
   if (content.startsWith("!teach")) {
-    if (!isServerOwner(message)) { await rejectUnauthorized(message); return; }
+    if (!isAdmin(message)) { await rejectUnauthorized(message); return; }
     await handleTeachCommand(message);
     return;
   }
   if (content.startsWith("!forget")) {
-    if (!isServerOwner(message)) { await rejectUnauthorized(message); return; }
+    if (!isAdmin(message)) { await rejectUnauthorized(message); return; }
     await handleForgetCommand(message);
     return;
   }
   if (content === "!corrections") {
-    if (!isServerOwner(message)) { await rejectUnauthorized(message); return; }
+    if (!isAdmin(message)) { await rejectUnauthorized(message); return; }
     await handleCorrectionsCommand(message);
     return;
   }
   if (content === "!unanswered") {
-    if (!isServerOwner(message)) { await rejectUnauthorized(message); return; }
+    if (!isAdmin(message)) { await rejectUnauthorized(message); return; }
     await handleUnansweredCommand(message);
     return;
   }
   if (content === "!allowchannel") {
-    if (!isServerOwner(message)) { await rejectUnauthorized(message); return; }
+    if (!isAdmin(message)) { await rejectUnauthorized(message); return; }
     await handleAllowChannelCommand(message);
     return;
   }
   if (content === "!denychannel") {
-    if (!isServerOwner(message)) { await rejectUnauthorized(message); return; }
+    if (!isAdmin(message)) { await rejectUnauthorized(message); return; }
     await handleDenyChannelCommand(message);
     return;
   }
